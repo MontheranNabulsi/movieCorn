@@ -5,6 +5,10 @@ A modern, responsive web application for discovering and exploring movies with a
 
 
 
+## 🚀 Live Demo
+
+**[Open the live demo → https://montherannabulsi.github.io/movieCorn/](https://montherannabulsi.github.io/movieCorn/)**
+
 ##  Features
 
 ###  Core Functionality

@@ -1,6 +1,6 @@
 
 import { openTrailer } from "@/utils/trailer";
-import { X, Star, Calendar, Clock, Play, Heart, Share, Download, Users, Award } from "lucide-react";
+import { X, Star, Calendar, Clock, Play, Heart, Share, Users, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
@@ -150,10 +150,6 @@ const MovieModal = ({
               >
                 <Share className="w-4 h-4 mr-2" />
                 Share
-              </Button>
-              <Button variant="outline" className="bg-transparent border-gray-600 text-white hover:bg-gray-800">
-                <Download className="w-4 h-4 mr-2" />
-                Download
               </Button>
             </div>
 

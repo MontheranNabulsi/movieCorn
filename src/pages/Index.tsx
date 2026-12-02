@@ -1,6 +1,9 @@
 
 import { openTrailer } from "@/utils/trailer";
 import { useState, useEffect } from "react";
+import { useSearchParams } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { DEFAULT_SETTINGS } from "@/lib/auth";
 import { Star, TrendingUp, Filter, Toast } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -16,11 +19,14 @@ import { Movie } from "@/types/movie";
 
 const Index = () => {
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedGenre, setSelectedGenre] = useState("all");
+  const { user } = useAuth();
+  const prefs = user?.settings ?? DEFAULT_SETTINGS;
+  const [searchParams] = useSearchParams();
+  const [selectedGenre, setSelectedGenre] = useState(prefs.defaultGenre);
   const [selectedYear, setSelectedYear] = useState("all");
-  const [sortBy, setSortBy] = useState("popularity");
+  const [sortBy, setSortBy] = useState<string>(prefs.defaultSort);
   const [selectedMovie, setSelectedMovie] = useState<Movie | null>(null);
-  const [currentSection, setCurrentSection] = useState("all");
+  const [currentSection, setCurrentSection] = useState(searchParams.get("section") === "watchlist" ? "watchlist" : "all");
   
   const { movies, loading, error } = useMovies();
   const { 
@@ -136,7 +142,7 @@ const Index = () => {
 
       {/* Hero Section */}
       <div className="pt-16">
-        {featuredMovie && currentSection === "all" && (
+        {featuredMovie && currentSection === "all" && prefs.showHero && (
           <HeroSection movie={featuredMovie} onWatchTrailer={() => openTrailer(featuredMovie)} onMoreInfo={() => setSelectedMovie(featuredMovie)} />
         )}
       </div>

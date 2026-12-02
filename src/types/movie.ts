@@ -2,6 +2,7 @@
 export interface Movie {
   id: number;
   title: string;
+  trailer_key?: string;
   overview?: string;
   poster_path?: string;
   backdrop_path?: string;

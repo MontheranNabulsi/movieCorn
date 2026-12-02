@@ -1,4 +1,5 @@
 
+import { openTrailer } from "@/utils/trailer";
 import { useState, useEffect } from "react";
 import { Star, TrendingUp, Filter, Toast } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -136,7 +137,7 @@ const Index = () => {
       {/* Hero Section */}
       <div className="pt-16">
         {featuredMovie && currentSection === "all" && (
-          <HeroSection movie={featuredMovie} onWatchTrailer={() => setSelectedMovie(featuredMovie)} />
+          <HeroSection movie={featuredMovie} onWatchTrailer={() => openTrailer(featuredMovie)} onMoreInfo={() => setSelectedMovie(featuredMovie)} />
         )}
       </div>
 
@@ -148,14 +149,14 @@ const Index = () => {
             <Button 
               variant={currentSection === "all" ? "default" : "outline"}
               onClick={() => setCurrentSection("all")}
-              className="border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
+              className="bg-transparent border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
             >
               All Movies
             </Button>
             <Button 
               variant={currentSection === "watchlist" ? "default" : "outline"}
               onClick={() => setCurrentSection("watchlist")}
-              className="border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
+              className="bg-transparent border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
             >
               My Watchlist ({watchlistCount})
             </Button>
@@ -333,7 +334,7 @@ const Index = () => {
                     setCurrentSection("all");
                   }}
                   variant="outline"
-                  className="border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
+                  className="bg-transparent border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
                 >
                   {currentSection === "watchlist" ? "Browse Movies" : "Clear Filters"}
                 </Button>

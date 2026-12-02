@@ -1,4 +1,5 @@
 
+import { openTrailer } from "@/utils/trailer";
 import { useState } from "react";
 import { Star, Calendar, Play, Info, Heart, Share2, Clock } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
@@ -96,7 +97,7 @@ const MovieCard = ({
                   className="bg-white/20 hover:bg-white/30 backdrop-blur-sm border-white/30"
                   onClick={(e) => {
                     e.stopPropagation();
-                    onClick();
+                    openTrailer(movie);
                   }}
                 >
                   <Play className="w-4 h-4 mr-1" />
@@ -105,7 +106,7 @@ const MovieCard = ({
                 <Button 
                   size="sm" 
                   variant="outline"
-                  className="border-white/30 text-white hover:bg-white/10"
+                  className="bg-transparent border-white/30 text-white hover:bg-white/10"
                   onClick={(e) => {
                     e.stopPropagation();
                     onClick();
@@ -119,7 +120,7 @@ const MovieCard = ({
                 <Button 
                   size="sm" 
                   variant="outline"
-                  className={`border-white/30 text-white hover:bg-white/10 ${
+                  className={`bg-transparent border-white/30 text-white hover:bg-white/10 ${
                     isInWatchlist ? 'bg-purple-500/50' : ''
                   }`}
                   onClick={handleWatchlistClick}
@@ -129,7 +130,7 @@ const MovieCard = ({
                 <Button 
                   size="sm" 
                   variant="outline"
-                  className="border-white/30 text-white hover:bg-white/10"
+                  className="bg-transparent border-white/30 text-white hover:bg-white/10"
                   onClick={handleShareClick}
                 >
                   <Share2 className="w-4 h-4" />

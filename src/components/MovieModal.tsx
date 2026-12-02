@@ -1,4 +1,5 @@
 
+import { openTrailer } from "@/utils/trailer";
 import { X, Star, Calendar, Clock, Play, Heart, Share, Download, Users, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -128,13 +129,13 @@ const MovieModal = ({
           <div className="p-6 text-white">
             {/* Action Buttons */}
             <div className="flex flex-wrap gap-3 mb-6">
-              <Button className="bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700">
+              <Button className="bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700" onClick={() => openTrailer(movie)}>
                 <Play className="w-4 h-4 mr-2 fill-current" />
                 Watch Trailer
               </Button>
               <Button 
                 variant="outline" 
-                className={`border-gray-600 text-white hover:bg-gray-800 ${
+                className={`bg-transparent border-gray-600 text-white hover:bg-gray-800 ${
                   isInWatchlist ? 'bg-purple-600/20 border-purple-400' : ''
                 }`}
                 onClick={handleWatchlistClick}
@@ -144,13 +145,13 @@ const MovieModal = ({
               </Button>
               <Button 
                 variant="outline" 
-                className="border-gray-600 text-white hover:bg-gray-800"
+                className="bg-transparent border-gray-600 text-white hover:bg-gray-800"
                 onClick={handleShareClick}
               >
                 <Share className="w-4 h-4 mr-2" />
                 Share
               </Button>
-              <Button variant="outline" className="border-gray-600 text-white hover:bg-gray-800">
+              <Button variant="outline" className="bg-transparent border-gray-600 text-white hover:bg-gray-800">
                 <Download className="w-4 h-4 mr-2" />
                 Download
               </Button>

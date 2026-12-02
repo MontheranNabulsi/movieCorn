@@ -8,9 +8,10 @@ import { Movie } from "@/types/movie";
 interface HeroSectionProps {
   movie: Movie;
   onWatchTrailer: () => void;
+  onMoreInfo: () => void;
 }
 
-const HeroSection = ({ movie, onWatchTrailer }: HeroSectionProps) => {
+const HeroSection = ({ movie, onWatchTrailer, onMoreInfo }: HeroSectionProps) => {
   const [imageLoaded, setImageLoaded] = useState(false);
 
   const backdropUrl = movie.backdrop_path 
@@ -93,7 +94,7 @@ const HeroSection = ({ movie, onWatchTrailer }: HeroSectionProps) => {
                     <Badge 
                       key={genre} 
                       variant="outline" 
-                      className="border-white/30 text-white hover:bg-white/10"
+                      className="bg-transparent border-white/30 text-white hover:bg-white/10"
                     >
                       {genre}
                     </Badge>
@@ -123,8 +124,8 @@ const HeroSection = ({ movie, onWatchTrailer }: HeroSectionProps) => {
               <Button 
                 size="lg"
                 variant="outline" 
-                className="border-white/30 text-white hover:bg-white/10 px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 hover:scale-105"
-                onClick={onWatchTrailer}
+                className="bg-transparent border-white/30 text-white hover:bg-white/10 px-8 py-4 text-lg backdrop-blur-sm transition-all duration-300 hover:scale-105"
+                onClick={onMoreInfo}
               >
                 <Info className="w-6 h-6 mr-2" />
                 More Info

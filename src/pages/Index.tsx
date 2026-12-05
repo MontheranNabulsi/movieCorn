@@ -37,8 +37,8 @@ const Index = () => {
   } = useWatchlist();
   const { toast } = useToast();
 
-  const genres = ["Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Romance", "Thriller", "Adventure", "Fantasy", "Crime"];
-  const years = Array.from({ length: 30 }, (_, i) => 2024 - i);
+  const genres = ["Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Romance", "Thriller", "Adventure", "Fantasy", "Crime", "Animation"];
+  const years = Array.from({ length: 32 }, (_, i) => 2026 - i);
 
   // Filter and sort movies
   const filteredMovies = movies?.filter(movie => {

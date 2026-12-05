@@ -192,6 +192,34 @@ export const useMovies = () => {
             director: "David Fincher",
             cast: ["Brad Pitt", "Edward Norton", "Helena Bonham Carter"],
             production_companies: ["20th Century Fox", "Regency Enterprises"]
+          },
+          {
+            id: 13,
+            title: "Avatar: The Last Airbender",
+            trailer_key: "d1EnW4kn1kg",
+            overview: "Animated series. In a world at war between the elemental nations, a young airbender named Aang wakes up and must master all four elements to fulfil his destiny as the Avatar and restore peace.",
+            poster_path: "/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
+            backdrop_path: "/kU98MbVVgi72wzceyrEbClZmMFe.jpg",
+            release_date: "2005-02-21",
+            vote_average: 8.8,
+            genres: ["Animation", "Adventure", "Fantasy"],
+            cast: ["Zach Tyler Eisen", "Mae Whitman", "Jack De Sena", "Dante Basco"],
+            production_companies: ["Nickelodeon Animation Studio"]
+          },
+          {
+            id: 14,
+            title: "Avatar Aang: The Last Airbender",
+            trailer_key: "7b20GRFZBFE",
+            overview: "Aang, the world's last airbender, learns of an ancient power that could save his culture from extinction and sets out with his friends to find it before it falls into the wrong hands.",
+            poster_path: "/3sgnSfNT27Bx5O5ukr7B26mhEQq.jpg",
+            backdrop_path: "/ezbrL1dMymKQZw7mDEWa2ZTzN7d.jpg",
+            release_date: "2026-07-24",
+            vote_average: 8.9,
+            genres: ["Animation", "Adventure", "Fantasy", "Action"],
+            runtime: 99,
+            director: "Lauren Montgomery",
+            cast: ["Eric Nam", "Dave Bautista", "Jessica Matten", "Román Zaragoza"],
+            production_companies: ["Avatar Studios"]
           }
         ];
 

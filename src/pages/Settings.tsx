@@ -17,7 +17,7 @@ import { useWatchlist } from "@/hooks/useWatchlist";
 import { useToast } from "@/hooks/use-toast";
 import { SortOption, isValidUrl } from "@/lib/auth";
 
-const GENRES = ["Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Romance", "Thriller", "Adventure", "Fantasy", "Crime"];
+const GENRES = ["Action", "Comedy", "Drama", "Horror", "Sci-Fi", "Romance", "Thriller", "Adventure", "Fantasy", "Crime", "Animation"];
 const selectTriggerClass = "bg-white/10 border-white/20 text-white";
 
 const Section = ({ title, children }: { title: string; children: ReactNode }) => (

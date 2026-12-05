@@ -14,13 +14,14 @@ import {
   saveUsers,
   setSessionId,
 } from "@/lib/auth";
+import { OPEN_SEATS, consumeInvite, isValidInvite } from "@/lib/wallet";
 
 export type PublicUser = Omit<UserRecord, "salt" | "hash">;
 type Result = { ok: true } | { ok: false; error: string };
 
 interface AuthContextValue {
   user: PublicUser | null;
-  signUp: (d: { email: string; username: string; displayName: string; password: string }) => Promise<Result>;
+  signUp: (d: { email: string; username: string; displayName: string; password: string; invite?: string }) => Promise<Result>;
   signIn: (identifier: string, password: string) => Promise<Result>;
   signOut: () => void;
   updateAccount: (patch: {
@@ -57,7 +58,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
-  const signUp: AuthContextValue["signUp"] = useCallback(async ({ email, username, displayName, password }) => {
+  const signUp: AuthContextValue["signUp"] = useCallback(async ({ email, username, displayName, password, invite = "" }) => {
     email = email.trim().toLowerCase();
     username = username.trim();
     displayName = displayName.trim() || username;
@@ -68,6 +69,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     if (users.some((u) => u.email === email)) return { ok: false, error: "An account with this email already exists." };
     if (users.some((u) => u.username.toLowerCase() === username.toLowerCase()))
       return { ok: false, error: "That username is taken." };
+    const needsInvite = users.length >= OPEN_SEATS;
+    if (needsInvite && !isValidInvite(invite, users.map((u) => u.id)))
+      return { ok: false, error: "A valid invitation code from a member is required." };
     const salt = randomSalt();
     const record: UserRecord = {
       id: crypto.randomUUID(),
@@ -82,6 +86,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       links: { ...EMPTY_LINKS },
     };
     saveUsers([...users, record]);
+    if (needsInvite) consumeInvite(invite);
     setSessionId(record.id);
     setUser(strip(record));
     return { ok: true };

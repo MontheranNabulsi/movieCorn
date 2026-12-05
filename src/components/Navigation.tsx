@@ -3,6 +3,8 @@ import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { Search, Menu, X, Film, Settings, LogIn, Circle, Clock } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
+import { useWallet } from "@/lib/wallet";
+import { AVATARS } from "@/data/market";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -28,6 +30,8 @@ interface NavigationProps {
 const Navigation = ({ onSearch, searchTerm = "", showSearch = true, watchlistCount = 0 }: NavigationProps) => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const { user } = useAuth();
+  const wallet = useWallet(user?.id);
+  const avatar = AVATARS.find((a) => a.id === wallet.equipped);
 
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-lg border-b border-white/10">
@@ -61,11 +65,12 @@ const Navigation = ({ onSearch, searchTerm = "", showSearch = true, watchlistCou
           <div className="hidden md:flex items-center gap-2">
             {user ? (
               <>
+                <Link to="/market" className="text-sm font-semibold text-yellow-300">{wallet.points} pts</Link>
                 <Button asChild variant="ghost" size="icon" className="text-white hover:text-purple-400" aria-label="Settings">
                   <Link to="/settings"><Settings className="w-5 h-5" /></Link>
                 </Button>
                 <Link to="/profile" aria-label="Your profile" className="flex h-9 w-9 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-sm font-bold text-white">
-                  {user.displayName.charAt(0).toUpperCase()}
+                  {avatar?.emoji ?? user.displayName.charAt(0).toUpperCase()}
                 </Link>
               </>
             ) : (

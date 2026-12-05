@@ -5,11 +5,13 @@ import { Input } from "@/components/ui/input";
 import AuthShell from "@/components/AuthShell";
 import FormField, { inputClass } from "@/components/FormField";
 import { useAuth } from "@/hooks/useAuth";
+import { loadUsers } from "@/lib/auth";
+import { OPEN_SEATS } from "@/lib/wallet";
 
 const SignUp = () => {
   const { user, signUp } = useAuth();
   const navigate = useNavigate();
-  const [form, setForm] = useState({ displayName: "", username: "", email: "", password: "", confirm: "" });
+  const [form, setForm] = useState({ displayName: "", username: "", email: "", password: "", confirm: "", invite: "" });
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const set = (k: keyof typeof form) => (e: React.ChangeEvent<HTMLInputElement>) => setForm({ ...form, [k]: e.target.value });
@@ -45,6 +47,11 @@ const SignUp = () => {
         <FormField id="confirm" label="Confirm password">
           <Input id="confirm" type="password" autoComplete="new-password" required value={form.confirm} onChange={set("confirm")} className={inputClass} />
         </FormField>
+        {loadUsers().length >= OPEN_SEATS && (
+          <FormField id="invite" label="Invitation code">
+            <Input id="invite" required value={form.invite} onChange={set("invite")} className={inputClass} />
+          </FormField>
+        )}
         {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
         <Button type="submit" disabled={busy} className="w-full bg-gradient-to-r from-red-600 to-purple-600 hover:from-red-700 hover:to-purple-700 text-white">
           {busy ? "Creating account…" : "Sign up"}

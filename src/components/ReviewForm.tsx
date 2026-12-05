@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { useAuth } from "@/hooks/useAuth";
 import { loadEntries, saveEntries } from "@/lib/activity";
+import { reward } from "@/lib/wallet";
 import { Movie } from "@/types/movie";
 
 const ReviewForm = ({ movie }: { movie: Movie }) => {
@@ -26,7 +27,8 @@ const ReviewForm = ({ movie }: { movie: Movie }) => {
       { titleId: movie.id, title: movie.title, poster: movie.poster_path, rating, comment: comment.trim().slice(0, 500), recommend, date: new Date().toISOString() },
       ...rest,
     ]);
-    setStatus("Saved to your timeline.");
+    const gained = reward(user.id, movie.id, !!comment.trim());
+    setStatus(gained ? `Saved to your timeline. +${gained} points` : "Saved to your timeline.");
   };
 
   return (

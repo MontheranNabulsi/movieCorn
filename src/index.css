@@ -101,3 +101,9 @@
     @apply bg-background text-foreground;
   }
 }
+@keyframes avatar-spin {
+  0%, 100% { transform: rotateX(-8deg) rotateY(-30deg); }
+  50% { transform: rotateX(8deg) rotateY(30deg); }
+}
+.avatar-spin { animation: avatar-spin 7s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .avatar-spin { animation: none; } }

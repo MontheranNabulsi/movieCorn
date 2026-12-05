@@ -1,3 +1,4 @@
+import ReviewForm from "@/components/ReviewForm";
 
 import { openTrailer } from "@/utils/trailer";
 import { X, Star, Calendar, Clock, Play, Heart, Share, Users, Award } from "lucide-react";
@@ -152,6 +153,8 @@ const MovieModal = ({
                 Share
               </Button>
             </div>
+
+            <ReviewForm key={movie.id} movie={movie} />
 
             {/* Overview */}
             {movie.overview && (

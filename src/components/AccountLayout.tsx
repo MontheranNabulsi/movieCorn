@@ -21,7 +21,7 @@ const AccountLayout = ({ children }: { children: ReactNode }) => {
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-900 via-purple-900 to-violet-900 text-white">
       <Navigation showSearch={false} watchlistCount={watchlistCount} />
-      <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-24 pb-12 md:grid-cols-[260px_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-6 px-4 pt-40 md:pt-36 pb-12 md:grid-cols-[260px_1fr]">
         <aside className="h-fit overflow-hidden rounded-2xl border border-white/10 bg-black/40 backdrop-blur-lg">
           <div className="flex items-center gap-3 border-b border-white/10 p-4">
             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-purple-500 to-pink-500 text-lg font-bold">

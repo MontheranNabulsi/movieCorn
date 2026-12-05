@@ -1,10 +1,22 @@
 
 import { useState } from "react";
-import { Link } from "react-router-dom";
-import { Search, Menu, X, Film, Home, Bookmark, User, Settings, LogIn } from "lucide-react";
+import { Link, NavLink } from "react-router-dom";
+import { Search, Menu, X, Film, Settings, LogIn, Circle, Clock } from "lucide-react";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+
+const TABS = [
+  { to: "/", label: "Browse", Icon: Circle },
+  { to: "/tv", label: "TV Shows", Icon: Clock },
+  { to: "/movies", label: "Movies" },
+  { to: "/room", label: "Room" },
+  { to: "/music", label: "Music" },
+  { to: "/social", label: "Social" },
+  { to: "/timeline", label: "Timeline" },
+  { to: "/market", label: "Market" },
+  { to: "/support", label: "Support" },
+];
 
 interface NavigationProps {
   onSearch?: (term: string) => void;
@@ -28,27 +40,6 @@ const Navigation = ({ onSearch, searchTerm = "", showSearch = true, watchlistCou
               MoviesCorn
             </span>
           </Link>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <Link to="/" className="text-white hover:text-purple-400 transition-colors flex items-center gap-2">
-              <Home className="w-4 h-4" />
-              Home
-            </Link>
-            <Link to="/?section=watchlist" className="text-white hover:text-purple-400 transition-colors flex items-center gap-2">
-              <Bookmark className="w-4 h-4" />
-              Watchlist
-              {watchlistCount > 0 && (
-                <span className="bg-purple-500 text-white text-xs rounded-full px-2 py-1">
-                  {watchlistCount}
-                </span>
-              )}
-            </Link>
-            <Link to={user ? "/profile" : "/signin"} className="text-white hover:text-purple-400 transition-colors flex items-center gap-2">
-              <User className="w-4 h-4" />
-              Profile
-            </Link>
-          </div>
 
           {/* Search Bar */}
           {showSearch ? (
@@ -118,24 +109,37 @@ const Navigation = ({ onSearch, searchTerm = "", showSearch = true, watchlistCou
         {isMobileMenuOpen && (
           <div className="md:hidden">
             <div className="px-2 pt-2 pb-3 space-y-1 bg-black/50 rounded-lg mb-4" onClick={() => setIsMobileMenuOpen(false)}>
-              <Link to="/" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md transition-colors">Home</Link>
-              <Link to="/?section=watchlist" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md transition-colors">
-                Watchlist ({watchlistCount})
-              </Link>
+              <Link to="/?section=watchlist" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md">Watchlist ({watchlistCount})</Link>
               {user ? (
                 <>
-                  <Link to="/profile" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md transition-colors">Profile</Link>
-                  <Link to="/settings" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md transition-colors">Settings</Link>
+                  <Link to="/profile" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md">Profile</Link>
+                  <Link to="/settings" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md">Settings</Link>
                 </>
               ) : (
                 <>
-                  <Link to="/signin" className="text-white hover:text-purple-400 flex items-center gap-2 px-3 py-2 rounded-md transition-colors"><LogIn className="w-4 h-4" />Sign in</Link>
-                  <Link to="/signup" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md transition-colors">Sign up</Link>
+                  <Link to="/signin" className="text-white hover:text-purple-400 flex items-center gap-2 px-3 py-2 rounded-md"><LogIn className="w-4 h-4" />Sign in</Link>
+                  <Link to="/signup" className="text-white hover:text-purple-400 block px-3 py-2 rounded-md">Sign up</Link>
                 </>
               )}
             </div>
           </div>
         )}
+      </div>
+
+      {/* Section tabs */}
+      <div className="border-t border-white/5 bg-[#272e3a]">
+        <div className="mx-auto flex h-12 max-w-7xl items-stretch overflow-x-auto px-2 sm:px-6">
+          {TABS.map(({ to, label, Icon }) => (
+            <NavLink key={to} to={to} end={to === "/"}
+              className={({ isActive }) =>
+                `flex shrink-0 items-center gap-2 whitespace-nowrap border-b-[3px] px-3 text-sm font-medium uppercase lg:px-4 ${
+                  isActive ? "border-white text-white" : "border-transparent text-gray-300 hover:text-white"
+                }`}>
+              {label}
+              {Icon && <Icon className="h-3.5 w-3.5 fill-gray-400 text-[#272e3a]" />}
+            </NavLink>
+          ))}
+        </div>
       </div>
     </nav>
   );

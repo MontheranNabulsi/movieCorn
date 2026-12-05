@@ -10,14 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { useToast } from "@/hooks/use-toast";
 import MovieCard from "@/components/MovieCard";
 import MovieModal from "@/components/MovieModal";
-import HeroSection from "@/components/HeroSection";
 import Navigation from "@/components/Navigation";
 import { useMovies } from "@/hooks/useMovies";
 import { useWatchlist } from "@/hooks/useWatchlist";
 import { shareMovie } from "@/utils/sharing";
 import { Movie } from "@/types/movie";
 
-const Index = () => {
+const Index = ({ kind }: { kind?: "movie" | "series" }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const { user } = useAuth();
   const prefs = user?.settings ?? DEFAULT_SETTINGS;
@@ -41,7 +40,8 @@ const Index = () => {
   const years = Array.from({ length: 32 }, (_, i) => 2026 - i);
 
   // Filter and sort movies
-  const filteredMovies = movies?.filter(movie => {
+  const catalog = movies?.filter(m => !kind || (m.kind ?? "movie") === kind);
+  const filteredMovies = catalog?.filter(movie => {
     const matchesSearch = movie.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          movie.overview?.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          movie.director?.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -67,10 +67,9 @@ const Index = () => {
     }
   }) || [];
 
-  const featuredMovie = movies?.[0];
-  const trendingMovies = movies?.slice(1, 11) || [];
-  const popularMovies = movies?.slice(11, 21) || [];
-  const topRatedMovies = movies?.filter(m => m.vote_average && m.vote_average >= 8.5).slice(0, 10) || [];
+  const topRatedMovies = movies?.filter(m => m.vote_average && m.vote_average >= 8.7).slice(0, 10) || [];
+  const trendingMovies = [...(movies ?? [])].sort((x, y) => (y.release_date ?? "").localeCompare(x.release_date ?? "")).slice(0, 10);
+  const pageTitle = kind === "series" ? "TV Shows" : kind === "movie" ? "Movies" : "All Titles";
 
   const handleAddToWatchlist = (movie: Movie) => {
     toggleWatchlist(movie);
@@ -140,15 +139,8 @@ const Index = () => {
         <div className="absolute -bottom-4 left-1/3 w-96 h-96 bg-violet-500/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
       </div>
 
-      {/* Hero Section */}
-      <div className="pt-16">
-        {featuredMovie && currentSection === "all" && prefs.showHero && (
-          <HeroSection movie={featuredMovie} onWatchTrailer={() => openTrailer(featuredMovie)} onMoreInfo={() => setSelectedMovie(featuredMovie)} />
-        )}
-      </div>
-
       {/* Main Content */}
-      <div className="relative z-10 px-4 sm:px-6 lg:px-8 py-12">
+      <div className="relative z-10 px-4 sm:px-6 lg:px-8 pt-40 md:pt-36 pb-12">
         <div className="max-w-7xl mx-auto">
           {/* Section Navigation */}
           <div className="flex flex-wrap gap-4 mb-8">
@@ -157,7 +149,7 @@ const Index = () => {
               onClick={() => setCurrentSection("all")}
               className="bg-transparent border-purple-400 text-purple-400 hover:bg-purple-400 hover:text-white"
             >
-              All Movies
+              All
             </Button>
             <Button 
               variant={currentSection === "watchlist" ? "default" : "outline"}
@@ -213,7 +205,7 @@ const Index = () => {
           </div>
 
           {/* Movie Sections */}
-          {currentSection === "all" && (
+          {currentSection === "all" && !kind && !searchTerm && (
             <>
               {/* Trending Section */}
               {trendingMovies.length > 0 && (
@@ -221,7 +213,7 @@ const Index = () => {
                   <div className="flex items-center gap-3 mb-6">
                     <TrendingUp className="w-6 h-6 text-yellow-400" />
                     <h2 className="text-3xl font-bold bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">
-                      Trending Now
+                      Latest Releases
                     </h2>
                   </div>
                   <div className="flex gap-6 overflow-x-auto pb-4 scroll-smooth">
@@ -268,31 +260,6 @@ const Index = () => {
                 </section>
               )}
 
-              {/* Popular Section */}
-              {popularMovies.length > 0 && (
-                <section className="mb-12">
-                  <div className="flex items-center gap-3 mb-6">
-                    <Star className="w-6 h-6 text-purple-400" />
-                    <h2 className="text-3xl font-bold bg-gradient-to-r from-purple-400 to-pink-500 bg-clip-text text-transparent">
-                      Popular Movies
-                    </h2>
-                  </div>
-                  <div className="flex gap-6 overflow-x-auto pb-4 scroll-smooth">
-                    {popularMovies.map((movie) => (
-                      <div key={movie.id} className="flex-shrink-0 w-80">
-                        <MovieCard 
-                          movie={movie} 
-                          onClick={() => setSelectedMovie(movie)}
-                          className="hover:scale-105 transition-all duration-300"
-                          onAddToWatchlist={handleAddToWatchlist}
-                          onShare={handleShare}
-                          isInWatchlist={isInWatchlist(movie.id)}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                </section>
-              )}
             </>
           )}
 
@@ -300,7 +267,7 @@ const Index = () => {
           <section>
             <h2 className="text-3xl font-bold mb-6 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               {currentSection === "watchlist" ? "My Watchlist" : 
-               searchTerm || selectedGenre !== "all" || selectedYear !== "all" ? "Search Results" : "All Movies"}
+               searchTerm || selectedGenre !== "all" || selectedYear !== "all" ? "Search Results" : pageTitle}
               <span className="text-lg text-gray-400 ml-3">({filteredMovies.length})</span>
             </h2>
             

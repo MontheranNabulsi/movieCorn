@@ -123,7 +123,6 @@ const Settings = () => {
               </Select>
             </FormField>
           </div>
-          <ToggleRow id="hero" label="Show the featured movie banner" hint="The large banner at the top of the home page." checked={settings.showHero} onChange={(v) => setSettings({ ...settings, showHero: v })} />
           <ToggleRow id="newtab" label="Open trailers in a new tab" hint="Trailers play on YouTube. Turn off to open in the same tab." checked={settings.trailersNewTab} onChange={(v) => setSettings({ ...settings, trailersNewTab: v })} />
         </Section>
 

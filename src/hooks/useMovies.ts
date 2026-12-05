@@ -1,3 +1,4 @@
+import { SERIES } from "@/data/series";
 import { useState, useEffect } from 'react';
 import { Movie } from '@/types/movie';
 
@@ -196,6 +197,8 @@ export const useMovies = () => {
           {
             id: 13,
             title: "Avatar: The Last Airbender",
+            kind: "series",
+            anime: true,
             trailer_key: "d1EnW4kn1kg",
             overview: "Animated series. In a world at war between the elemental nations, a young airbender named Aang wakes up and must master all four elements to fulfil his destiny as the Avatar and restore peace.",
             poster_path: "/yaGt4GIutpbXHsv48tWceWg6s56.jpg",
@@ -226,7 +229,7 @@ export const useMovies = () => {
         // Simulate API delay
         await new Promise(resolve => setTimeout(resolve, 1000));
         
-        setMovies(mockMovies);
+        setMovies([...mockMovies, ...SERIES]);
         setError(null);
       } catch (err) {
         console.error('Error fetching movies:', err);

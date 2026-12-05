@@ -9,6 +9,12 @@ import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import Profile from "./pages/Profile";
 import Settings from "./pages/Settings";
+import Room from "./pages/Room";
+import Music from "./pages/Music";
+import Social from "./pages/Social";
+import Timeline from "./pages/Timeline";
+import Market from "./pages/Market";
+import Support from "./pages/Support";
 import { AuthProvider } from "./hooks/useAuth";
 
 const queryClient = new QueryClient({
@@ -28,7 +34,15 @@ const App = () => (
       <BrowserRouter basename={import.meta.env.BASE_URL}>
         <AuthProvider>
         <Routes>
-          <Route path="/" element={<Index />} />
+          <Route path="/" element={<Index key="browse" />} />
+          <Route path="/tv" element={<Index key="tv" kind="series" />} />
+          <Route path="/movies" element={<Index key="movies" kind="movie" />} />
+          <Route path="/room" element={<Room />} />
+          <Route path="/music" element={<Music />} />
+          <Route path="/social" element={<Social />} />
+          <Route path="/timeline" element={<Timeline />} />
+          <Route path="/market" element={<Market />} />
+          <Route path="/support" element={<Support />} />
           <Route path="/signin" element={<SignIn />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/profile" element={<Profile />} />

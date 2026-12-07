@@ -11,16 +11,6 @@ A modern, responsive web application for discovering and exploring movies with a
 
 ##  Features
 
-###  Core Functionality
-- **Comprehensive Movie Database**: Browse thousands of movies with detailed information.
-
-###  User Interface
-- **Cinematic Hero Section**: Featured movie with immersive backdrop display
-- **Interactive Movie Cards**: Hover effects with quick action buttons
-- **Professional Navigation**: Fixed header with search and user options
-- **Modal Details**: Full-screen movie details with comprehensive information
-- **Dark Theme**: Cinema-inspired dark interface with purple accent colors
-
 ### Accounts and settings (demo)
 - **Sign up / Sign in** pages, a **Profile** page (bio, links, your watchlist) and a **Settings** page (account, personal info, default sort and genre, featured banner on/off, trailer behaviour, social links, change password, delete account).
 - This is a static site with no backend: accounts live only in the visitor's browser (`localStorage`), passwords are salted and hashed (PBKDF2), and nothing is sent to a server. It demonstrates the UI and flows, not production authentication.
